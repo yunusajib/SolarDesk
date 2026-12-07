@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SolarDesk | Instant UK Solar Panel Estimates</title>
+    <meta name="description"
+        content="Get an instant, AI-tailored solar estimate for your UK home. Portfolio demo project." />
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-50 text-slate-900 font-sans antialiased">
+
+    <!-- Top Navigation -->
+    <header class="bg-slate-950 text-white border-b border-slate-800 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3">
+                <img src="media/Logo.png" alt="SolarDesk logo" class="h-10 w-auto object-contain rounded" />
+                <span class="text-xl font-bold tracking-tight text-white">Solar<span
+                        class="text-amber-400">Desk</span></span>
+            </a>
+            <nav class="hidden md:flex items-center gap-8 text-sm text-slate-300">
+                <a href="#how-it-works" class="hover:text-amber-400 transition">How it works</a>
+                <a href="#benefits" class="hover:text-amber-400 transition">Benefits</a>
+                <a href="#quote-form"
+                    class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold px-4 py-2 rounded-lg transition">Get
+                    Free Quote</a>
+            </nav>
+            <a href="#quote-form"
+                class="md:hidden bg-amber-500 text-slate-950 text-sm font-semibold px-3 py-2 rounded-lg">Get quote</a>
+        </div>
+    </header>
+
+    <!-- Hero Section with Looping Background Video & Live Quote Form -->
+    <section id="quote-form" class="relative overflow-hidden min-h-[680px] flex items-center">
+        <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover z-0">
+            <source src="media/hero-solar.mp4" type="video/mp4" />
+        </video>
+        <div class="absolute inset-0 bg-slate-950/75 z-10"></div>
+
+        <div class="relative z-20 max-w-6xl mx-auto px-6 py-16 grid lg:grid-cols-12 gap-12 items-center w-full">
+            <!-- Left Copy -->
+            <div class="lg:col-span-6 text-white space-y-6">
+                <span
+                    class="inline-block bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full">
+                    North East England Solar Estimates
+                </span>
+                <h1 class="text-4xl sm:text-5xl font-extrabold leading-tight">
+                    Honest UK solar quotes in <span class="text-amber-400">60 seconds.</span>
+                </h1>
+                <p class="text-lg text-slate-200 leading-relaxed">
+                    No pushy salespeople or cold calls. Enter a few quick details about your home and get an instant,
+                    AI-tailored system size, annual generation estimate, and UK cost band.
+                </p>
+                <div class="flex flex-wrap gap-6 text-sm text-slate-300 pt-2">
+                    <div>✓ Survey before any commitment</div>
+                    <div>✓ Tailored for UK roofs</div>
+                    <div>✓ 100% free &amp; no obligation</div>
+                </div>
+            </div>
+
+            <!-- Right Live Quote Card -->
+            <div class="lg:col-span-6 bg-white text-slate-900 rounded-2xl shadow-2xl p-6 sm:p-8">
+                <h2 class="text-2xl font-bold text-slate-900 mb-1">Get your instant solar estimate</h2>
+                <p class="text-sm text-slate-500 mb-6">Takes less than a minute. Results appear right here.</p>
+
+                <form id="solarForm" class="space-y-4" novalidate>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-slate-700 mb-1">Full name *</label>
+                            <input type="text" id="name" required maxlength="100" placeholder="e.g. Sarah Jenkins"
+                                class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-amber-500 focus:outline-none" />
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-slate-700 mb-1">Email address
+                                *</label>
+                            <input type="email" id="email" required maxlength="200" placeholder="sarah@example.com"
+                                class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-amber-500 focus:outline-none" />
+                        </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="postcode" class="block text-sm font-medium text-slate-700 mb-1">UK postcode
+                                *</label>
+                            <input type="text" id="postcode" required maxlength="10" placeholder="e.g. NE33 1AA"
+                                class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm uppercase focus:border-amber-500 focus:outline-none" />
+                        </div>
+                        <div>
+                            <label for="monthly_bill_gbp" class="block text-sm font-medium text-slate-700 mb-1">Monthly
+                                electricity bill (£)</label>
+                            <input type="number" id="monthly_bill_gbp" placeholder="e.g. 140" min="10" max="2000"
+                                class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-amber-500 focus:outline-none" />
+                        </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="roof_direction" class="block text-sm font-medium text-slate-700 mb-1">Main roof
+                                direction</label>
+                            <select id="roof_direction"
+                                class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:border-amber-500 focus:outline-none">
+                                <option value="South">South</option>
+                                <option value="South-East">South-East</option>
+                                <option value="South-West">South-West</option>
+                                <option value="East/West">East / West</option>
+                                <option value="North">North</option>
+                                <option value="Not sure">Not sure</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="property_type" class="block text-sm font-medium text-slate-700 mb-1">Property
+                                type</label>
+                            <select id="property_type"
+                                class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:border-amber-500 focus:outline-none">
+                                <option value="Semi-detached">Semi-detached</option>
+                                <option value="Detached">Detached</option>
+                                <option value="Terraced">Terraced</option>
+                                <option value="Bungalow">Bungalow</option>
+                                <option value="Flat">Flat / Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="notes" class="block text-sm font-medium text-slate-700 mb-1">Extra notes
+                            (optional)</label>
+                        <textarea id="notes" rows="2" maxlength="1000"
+                            placeholder="e.g. Interested in battery storage or an EV charger"
+                            class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-amber-500 focus:outline-none"></textarea>
+                    </div>
+
+                    <button type="submit" id="submitBtn"
+                        class="w-full bg-amber-500 hover:bg-amber-400 disabled:opacity-60 disabled:cursor-wait text-slate-950 font-bold py-3 px-6 rounded-xl shadow-md transition cursor-pointer">
+                        Calculate My Solar Estimate →
+                    </button>
+                </form>
+
+                <!-- Error Banner -->
+                <div id="errorBox" role="alert"
+                    class="hidden mt-4 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm"></div>
+
+                <!-- AI Quote Result Card -->
+                <div id="resultBox" aria-live="polite"
+                    class="hidden mt-6 p-5 rounded-xl bg-slate-900 text-white space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-700 pb-3">
+                        <span class="text-xs uppercase tracking-wider text-amber-400 font-semibold">Your indicative
+                            estimate</span>
+                        <span id="resCost" class="text-lg font-extrabold text-emerald-400"></span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 text-center bg-slate-800/80 p-3 rounded-lg">
+                        <div>
+                            <div class="text-xs text-slate-400">Recommended size</div>
+                            <div id="resSize" class="text-xl font-bold text-white"></div>
+                        </div>
+                        <div>
+                            <div class="text-xs text-slate-400">Est. annual output</div>
+                            <div id="resGen" class="text-xl font-bold text-amber-400"></div>
+                        </div>
+                    </div>
+                    <p id="resSummary" class="text-sm text-slate-200 leading-relaxed"></p>
+                    <div>
+                        <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Helpful
+                            questions for your survey:</div>
+                        <ul id="resQuestions" class="list-disc list-inside text-xs text-slate-300 space-y-1"></ul>
+                    </div>
+                    <p class="text-[11px] text-slate-400 border-t border-slate-700 pt-3">
+                        Indicative estimate only. A surveyor will confirm your roof, shading and final price.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Watch How It Works (Voiceover Section) -->
+    <section id="how-it-works" class="py-20 px-6 bg-white border-b border-slate-200">
+        <div class="max-w-4xl mx-auto text-center">
+            <span class="text-amber-600 font-semibold text-sm uppercase tracking-wider">30-second walkthrough</span>
+            <h2 class="text-3xl font-extrabold text-slate-900 mt-2 mb-4">Hear how SolarDesk works</h2>
+            <p class="text-slate-600 max-w-2xl mx-auto mb-8">
+                Press play to hear how we estimate your home's solar potential in seconds, without endless phone
+                calls.
+            </p>
+
+            <div class="bg-slate-900 text-white p-6 rounded-2xl shadow-lg max-w-xl mx-auto mb-12">
+                <div class="text-sm font-medium text-amber-400 mb-3">Audio guide: getting your UK solar quote</div>
+                <audio controls class="w-full">
+                    <source src="media/voiceover.mp3" type="audio/mpeg" />
+                    Your browser does not support the audio element.
+                </audio>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 text-left">
+                <div class="p-6 rounded-xl bg-slate-50 border border-slate-200">
+                    <div
+                        class="w-8 h-8 rounded-full bg-amber-500 text-slate-950 font-bold flex items-center justify-center mb-4">
+                        1</div>
+                    <h3 class="font-bold text-lg mb-2">Share your home basics</h3>
+                    <p class="text-sm text-slate-600">Tell us your postcode, roof direction and typical monthly
+                        electricity spend.</p>
+                </div>
+                <div class="p-6 rounded-xl bg-slate-50 border border-slate-200">
+                    <div
+                        class="w-8 h-8 rounded-full bg-amber-500 text-slate-950 font-bold flex items-center justify-center mb-4">
+                        2</div>
+                    <h3 class="font-bold text-lg mb-2">Instant AI calculation</h3>
+                    <p class="text-sm text-slate-600">Our AI estimates the right system size, yearly generation and a
+                        realistic UK cost band in seconds.</p>
+                </div>
+                <div class="p-6 rounded-xl bg-slate-50 border border-slate-200">
+                    <div
+                        class="w-8 h-8 rounded-full bg-amber-500 text-slate-950 font-bold flex items-center justify-center mb-4">
+                        3</div>
+                    <h3 class="font-bold text-lg mb-2">Book a free survey</h3>
+                    <p class="text-sm text-slate-600">If you like the numbers, our team gets in touch to arrange a
+                        no-obligation roof survey and a fixed price.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits -->
+    <section id="benefits" class="py-20 px-6 bg-slate-50">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-amber-600 font-semibold text-sm uppercase tracking-wider">Why go solar</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 mt-2">Lower bills, cleaner energy</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="p-6 rounded-xl bg-white border border-slate-200 shadow-sm">
+                    <div class="text-3xl mb-3">☀️</div>
+                    <h3 class="font-bold text-lg mb-2">Cut your electricity bills</h3>
+                    <p class="text-sm text-slate-600">Use the power your roof generates during the day and buy less
+                        from the grid.</p>
+                </div>
+                <div class="p-6 rounded-xl bg-white border border-slate-200 shadow-sm">
+                    <div class="text-3xl mb-3">🔋</div>
+                    <h3 class="font-bold text-lg mb-2">Store it for the evening</h3>
+                    <p class="text-sm text-slate-600">Add a battery to keep spare daytime energy for when you get home.
+                    </p>
+                </div>
+                <div class="p-6 rounded-xl bg-white border border-slate-200 shadow-sm">
+                    <div class="text-3xl mb-3">🌱</div>
+                    <h3 class="font-bold text-lg mb-2">Lower your carbon footprint</h3>
+                    <p class="text-sm text-slate-600">Generate clean, renewable electricity from your own home.</p>
+                </div>
+            </div>
+            <div class="text-center mt-12">
+                <a href="#quote-form"
+                    class="inline-block bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-3 px-8 rounded-xl shadow-md transition">
+                    Get my free estimate →
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 text-sm py-10 px-6">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row gap-4 md:items-center md:justify-between">
+            <div>
+                <span class="font-bold text-white">Solar<span class="text-amber-400">Desk</span></span>
+                <span class="ml-2">© 2026</span>
+            </div>
+            <p class="max-w-xl">
+                SolarDesk is a fictional company built as a portfolio demo. Estimates are AI-generated and indicative
+                only.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Sends the form to the Supabase edge function and shows the result -->
+    <script>
+        const FN_URL = "https://fapjlrzuhbycrdifyuic.supabase.co/functions/v1/generate-quote";
+        const $ = (id) => document.getElementById(id);
+        const BUTTON_TEXT = "Calculate My Solar Estimate →";
+
+        function showError(message) {
+            $("errorBox").textContent = message;
+            $("errorBox").classList.remove("hidden");
+        }
+
+        $("solarForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            $("errorBox").classList.add("hidden");
+            $("resultBox").classList.add("hidden");
+
+            const body = {
+                name: $("name").value.trim(),
+                email: $("email").value.trim(),
+                postcode: $("postcode").value.trim().toUpperCase(),
+                monthly_bill_gbp: $("monthly_bill_gbp").value,
+                roof_direction: $("roof_direction").value,
+                property_type: $("property_type").value,
+                notes: $("notes").value.trim(),
+            };
+
+            // Simple checks before calling the server
+            if (!body.name || !body.email || !body.postcode) {
+                showError("Please fill in your name, email and postcode.");
+                return;
+            }
+            if (!$("email").checkValidity()) {
+                showError("Please enter a valid email address.");
+                return;
+            }
+
+            $("submitBtn").disabled = true;
+            $("submitBtn").textContent = "Calculating your estimate…";
+
+            try {
+                const res = await fetch(FN_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(body),
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || "Something went wrong. Please try again.");
+
+                // textContent (not innerHTML) so nothing in the reply can run as code
+                $("resCost").textContent = data.cost_band_gbp;
+                $("resSize").textContent = `${data.system_size_kwp} kWp`;
+                $("resGen").textContent = `${Number(data.annual_generation_kwh).toLocaleString("en-GB")} kWh/yr`;
+                $("resSummary").textContent = data.summary;
+                $("resQuestions").replaceChildren(
+                    ...(data.follow_up_questions || []).map((q) =>
+                        Object.assign(document.createElement("li"), { textContent: q }))
+                );
+                $("resultBox").classList.remove("hidden");
+                $("resultBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
+            } catch (err) {
+                showError(err.message || "We couldn't reach the server. Please try again.");
+            } finally {
+                $("submitBtn").disabled = false;
+                $("submitBtn").textContent = BUTTON_TEXT;
+            }
+        });
+    </script>
+</body>
+
+</html>
