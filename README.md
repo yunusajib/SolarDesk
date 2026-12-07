@@ -7,7 +7,7 @@ SolarDesk is a portfolio project: a website for a fictional North East England s
 
 > SolarDesk is a fictional company. All estimates are AI-generated and indicative only.
 
-![SolarDesk results card](docs/screenshots/results.png)
+![SolarDesk results card](Dashboard_Home.png)
 
 ---
 
@@ -131,4 +131,5 @@ The site is hosted on GitHub Pages (Settings → Pages → deploy from the `main
 ## About me
 
 Built by **Yunusa Jibrin** as a portfolio project for AI builder roles.
- · [Email] (yunusajib01@gmail.com)
+ · Email: yunusajib01@gmail.com
+ 
